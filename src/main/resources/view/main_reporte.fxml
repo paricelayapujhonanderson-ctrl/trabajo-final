@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="miContenedor"
+            maxHeight="1.7976931348623157E308"
+            maxWidth="1.7976931348623157E308"
+            xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.edu.upeu.sysventas.controller.MainReporteController">
+    <children>
+        <VBox AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0"
+              AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0"
+              spacing="10">
+            <padding><Insets top="10" left="10" right="10" bottom="10"/></padding>
+
+            <!-- Cabecera -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Label text="📊 Reporte de Ventas">
+                    <font><Font name="System Bold" size="18.0"/></font>
+                </Label>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button fx:id="btnRefrescar" text="🔄  Refrescar"
+                        onAction="#cargarDatos"
+                        style="-fx-background-color: #2980b9; -fx-text-fill: white; -fx-font-weight: bold; -fx-padding: 6 14; -fx-cursor: hand; -fx-background-radius: 4;"/>
+            </HBox>
+
+            <!-- Tabla -->
+            <TableView fx:id="tableReporteVentas"
+                       VBox.vgrow="ALWAYS"
+                       maxWidth="1.7976931348623157E308">
+                <columns>
+                    <TableColumn fx:id="colId"       text="N° Venta"   prefWidth="80"/>
+                    <TableColumn fx:id="colFecha"    text="Fecha"       prefWidth="160"/>
+                    <TableColumn fx:id="colCliente"  text="Cliente"     prefWidth="250"/>
+                    <TableColumn fx:id="colSerie"    text="Serie"       prefWidth="70"/>
+                    <TableColumn fx:id="colTipoDoc"  text="Tipo Doc."   prefWidth="100"/>
+                    <TableColumn fx:id="colBaseImp"  text="B. Imponible" prefWidth="110"/>
+                    <TableColumn fx:id="colIgv"      text="IGV"         prefWidth="90"/>
+                    <TableColumn fx:id="colTotal"    text="Total S/."   prefWidth="110"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay ventas registradas" style="-fx-text-fill: #7f8c8d;"/>
+                </placeholder>
+            </TableView>
+
+            <!-- Pie con totales -->
+            <Label fx:id="lblTotalVentas"
+                   text="Cargando..."
+                   style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #2c3e50;"/>
+        </VBox>
+    </children>
+</AnchorPane>
